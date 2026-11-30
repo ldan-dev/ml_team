@@ -5,7 +5,62 @@
   "mean_retained_components": 21.0,
   "mean_validation_macro_f1": 0.9837355307670481,
   "std_validation_macro_f1": 0.005177804139094836,
+  "paired_delta_f1_validation_mean": -0.0002638449546596311,
+  "paired_delta_f1_validation_std": 0.004040684661181222,
+  "paired_delta_accuracy_validation_mean": -0.00022906181442767793,
+  "paired_delta_accuracy_validation_std": 0.004043268783996687,
   "selection_tolerance": 0.005,
+  "candidates_within_tolerance": [
+    {
+      "variance_target": 0.9,
+      "k": 5,
+      "mean_retained_components": 21.0,
+      "f1_macro_validation_mean": 0.9837355307670481,
+      "f1_macro_validation_std": 0.005177804139094836
+    },
+    {
+      "variance_target": 0.9,
+      "k": 3,
+      "mean_retained_components": 21.0,
+      "f1_macro_validation_mean": 0.9839471290420135,
+      "f1_macro_validation_std": 0.006406472344715177
+    },
+    {
+      "variance_target": 0.9,
+      "k": 1,
+      "mean_retained_components": 21.0,
+      "f1_macro_validation_mean": 0.9858082840037763,
+      "f1_macro_validation_std": 0.006548071074742885
+    },
+    {
+      "variance_target": 0.95,
+      "k": 7,
+      "mean_retained_components": 28.0,
+      "f1_macro_validation_mean": 0.9830506039899675,
+      "f1_macro_validation_std": 0.005087910119096806
+    },
+    {
+      "variance_target": 0.95,
+      "k": 5,
+      "mean_retained_components": 28.0,
+      "f1_macro_validation_mean": 0.9828223297571976,
+      "f1_macro_validation_std": 0.005145010436176965
+    },
+    {
+      "variance_target": 0.95,
+      "k": 1,
+      "mean_retained_components": 28.0,
+      "f1_macro_validation_mean": 0.9867839028425105,
+      "f1_macro_validation_std": 0.006013785498105475
+    },
+    {
+      "variance_target": 0.95,
+      "k": 3,
+      "mean_retained_components": 28.0,
+      "f1_macro_validation_mean": 0.9858288900010622,
+      "f1_macro_validation_std": 0.006329904369111036
+    }
+  ],
   "tie_breaking": [
     "lower mean number of components retained across folds",
     "lower sample SD of validation macro F1",

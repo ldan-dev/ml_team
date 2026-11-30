@@ -280,9 +280,9 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 | Base k=3 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
 | Base k=5 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
 | Base k=7 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
-| **PCA 80 % k=3** | [X.XX] ± [0.XX] | [X.XX] | [D] | [+/-0.XX] ± [0.XX] |
-| **PCA 90 % k=5** | [X.XX] ± [0.XX] | [X.XX] | [D] | [+/-0.XX] ± [0.XX] |
-| **PCA 95 % k=3** | [X.XX] ± [0.XX] | [X.XX] | [D] | [+/-0.XX] ± [0.XX] |
+| **PCA 80 % k=3** | 0.9786 ± 0.0076 | 0.9894 | 13 | -0.0075 ± 0.0044 |
+| **PCA 90 % k=5** | 0.9837 ± 0.0052 | 0.9898 | 21 | -0.0003 ± 0.0040 |
+| **PCA 95 % k=3** | 0.9858 ± 0.0063 | 0.9929 | 28 | -0.0002 ± 0.0039 |
 
 - **Fila de la configuración seleccionada resaltada** (fondo del color de acento).
 - **Nota al pie:** *"Las 15 mediciones comparten folds; no son experimentos independientes."*
@@ -309,7 +309,7 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 **EN LA DIAPOSITIVA**
 - **Dos gráficos lado a lado:**
   - Izquierda: `knn_base_metricas_cv.png` (F1 macro vs k, base).
-  - Derecha: gráfico equivalente de la propuesta (F1 macro vs varianza, para el k seleccionado).
+  - Derecha: `pca_f1_vs_varianza_cv.png` (F1 macro vs varianza conservada por k).
 - **Frase de lectura:** *"Las barras son ±1 DE entre folds, no intervalos de confianza."*
 
 **QUÉ DECIR (1:30 min, P3a):**
@@ -333,14 +333,14 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 | Familia | Config seleccionada | F1 macro val (media ± DE) | D | Justificación |
 |---|---|---|---|---|
 | Base | KNN k=[X] | [X.XX] ± [0.XX] | 64 | Mayor F1 |
-| Propuesta | PCA [q] % + KNN k=[X] | [X.XX] ± [0.XX] | [D] | Δ≤0.005 → menor D |
+| Propuesta | PCA 90 % + KNN k=5 | 0.9837 ± 0.0052 | 21 | Δ≤0.005 → menor D |
 
 - **Callout:** *"La media de validación se usó para seleccionar; puede ser optimista. La prueba aporta la comprobación final."*
 
 **QUÉ DECIR (1:00 min, P3a):**
 > "Aplicando la regla, la base seleccionada es k = [X], con un F1 macro medio de [X.XX] ± [0.XX]."
 >
-> "Para la propuesta, varias configuraciones quedaron dentro del margen de 0.005. Entre ellas, preferimos la de menor dimensión: PCA al [q] % con k = [X], que retuvo en promedio [D] componentes. Su F1 macro medio es [X.XX] ± [0.XX], una diferencia pareada de [+/-0.00X] frente a la base."
+> "Para la propuesta, varias configuraciones quedaron dentro del margen de 0.005. Entre ellas, preferimos la de menor dimensión: PCA al 90 % con k = 5, que retuvo en promedio 21 componentes. Su F1 macro medio es 0.9837 ± 0.0052, una diferencia pareada de -0.0003 ± 0.0040 frente a la base."
 >
 > "Un recordatorio importante: esta media de validación se usó **para elegir** la configuración. Eso la vuelve optimista. La prueba reservada, que evaluamos a continuación, es la comprobación final e independiente."
 
@@ -511,7 +511,7 @@ Antes del ensayo final, todos deben saber de memoria:
 
 1. **Pregunta de investigación:** *"¿Podemos comprimir los 64 píxeles de Digits sin perder la capacidad de distinguir un dígito de otro?"*
 2. **Mejor base:** k = [X], F1 macro validación = [X.XX] ± [X.XX].
-3. **Mejor propuesta:** PCA [q] % + k = [X], D_pca = [D], F1 macro validación = [X.XX] ± [X.XX].
+3. **Mejor propuesta:** PCA 90 % + k = 5, D_pca = 21, F1 macro validación = 0.9837 ± 0.0052.
 4. **Test:** base F1 = [X.XX], propuesta F1 = [X.XX], diferencia = [X.XX].
 5. **Tiempo:** base [X] ms, propuesta [Y] ms, reducción [Z] %.
 6. **Regla de selección:** mayor F1 → si Δ≤0.005 → menor D → menor DE → menor k.
