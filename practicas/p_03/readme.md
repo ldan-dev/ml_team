@@ -37,8 +37,8 @@ Este archivo consolida: (1) la estructura de reparto en 3 parejas, (2) los funda
 | **Métrica principal** | F1 macro (media ± DE en validación) |
 | **Métricas secundarias** | Exactitud, dimensiones retenidas por fold, tiempo de predicción |
 | **Configuraciones** | 4 base + 12 propuestas = 16 |
-| **Validación** | `RepeatedStratifiedKFold(n_splits=5, n_repeats=3)` → 15 evaluaciones por configuración |
-| **Semilla** | `random_state = 42` en todas las operaciones estocásticas |
+| **Validación** | `StratifiedKFold(n_splits=5, shuffle=True)` por repetición, con semillas 42, 43 y 44 → 15 evaluaciones por configuración |
+| **Semillas** | `random_state = 42` para el split desarrollo/prueba; semillas 42, 43 y 44 para las tres repeticiones de CV |
 | **Evaluación final** | Reentrenar con 100 % desarrollo, evaluar 20 % prueba **una sola vez** |
 
 ---
@@ -72,7 +72,7 @@ Este archivo consolida: (1) la estructura de reparto en 3 parejas, (2) los funda
 
 ### 3.1 Reproducibilidad total
 
-- `random_state = 42` en `train_test_split`, `RepeatedStratifiedKFold` y cualquier operación estocástica.
+- `random_state = 42` para `train_test_split`; generar cada repetición de CV con una semilla distinta y reproducible (`42`, `43` y `44`).
 - **Guardar índices y semillas explícitamente** en archivo (`indices.json` o `indices.npz`) con:
   - Índices del split 80/20.
   - Índices de los 15 folds (5 × 3).
@@ -175,7 +175,7 @@ Eje: Datos, CV y Modelo Base       Eje: Pipeline PCA + KNN            Eje: Evalu
 - Cargar `load_digits()` y aplicar `X / 16.0`.
 - Split estratificado: 80 % desarrollo (1,437 muestras) y 20 % prueba (360 muestras) con `train_test_split(..., test_size=0.2, stratify=y, random_state=42)`.
 - **Guardar índices** del split en archivo (`indices.json`).
-- Construir `RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)`.
+- Construir cinco folds con `StratifiedKFold(n_splits=5, shuffle=True)` en cada repetición, usando las semillas `42`, `43` y `44`; guardar los índices y la semilla de cada fold.
 - Evaluar **Modelo Base** (KNN con 64 características) para k ∈ {1,3,5,7}, distancia euclidiana, voto uniforme, `algorithm='brute'`.
 - Calcular media ± DE de F1 macro y exactitud en train y validación sobre las 15 iteraciones.
 - **Calcular diferencias pareadas** (propuesta − base) fold a fold (ver Anexo A, punto 3).
@@ -233,7 +233,7 @@ Eje: Datos, CV y Modelo Base       Eje: Pipeline PCA + KNN            Eje: Evalu
 
 ### 5.2 Validación cruzada
 
-1. `RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)` sobre el 80 %.
+1. Ejecutar tres `StratifiedKFold(n_splits=5, shuffle=True)` sobre el 80 %, usando una semilla distinta por repetición (`42`, `43` y `44`). Reutilizar esos mismos folds para la base y todas las propuestas.
 2. En cada fold: ajustar PCA **solo con train**, transformar train y validación, ajustar KNN en el espacio reducido.
 3. Registrar F1 macro y exactitud en train y validación, dimensiones y tiempos.
 
@@ -396,6 +396,6 @@ Incluir **textualmente** en la presentación:
 
 ## Referencias
 
-- Documentación de scikit-learn: `load_digits()`, `PCA`, `KNeighborsClassifier`, `RepeatedStratifiedKFold`, `Pipeline`.
+- Documentación de scikit-learn: `load_digits()`, `PCA`, `KNeighborsClassifier`, `StratifiedKFold`, `Pipeline`.
 - Guía oficial del curso: `Proyectos_aprendizaje_no_supervisado_2026S2.pdf`.
 - Material de apoyo: `slides.pdf`, `Machine.Learning.with.PyTorch.and.Scikit-Learn.pdf`, `Evaluating Learning Algorithms`.

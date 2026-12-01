@@ -1,6 +1,6 @@
 {
   "selected_family": "base",
-  "selected_k": 7,
+  "selected_k": 3,
   "n_features": 64,
   "selection_metric": "mean validation macro F1",
   "selection_tolerance": 0.005,

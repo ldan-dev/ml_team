@@ -134,14 +134,14 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
   ```
 - **Dos bullets:**
   - Normalización fija `X / 16`: no se ajusta escalador, el rango es conocido.
-  - Semilla `random_state = 42` en todas las operaciones estocásticas.
+  - Split desarrollo/prueba con `random_state = 42`; CV con semillas `42`, `43` y `44` (una por repetición).
 
 **QUÉ DECIR (1:30 min, P1b):**
 > "Reservamos una sola vez el 20 % como prueba, con estratificación: 1,437 imágenes para desarrollo y 360 para prueba. La estratificación conserva la proporción de las 10 clases en ambas partes."
 >
 > "Aplicamos una normalización fija: dividimos cada píxel entre 16, que es el máximo conocido del dataset. No ajustamos un escalador con los datos, porque el rango [0, 16] es una propiedad del dataset, no algo que tengamos que estimar. Esto evita cualquier fuga de información desde validación o prueba."
 >
-> "Fijamos la semilla 42 en todas las operaciones estocásticas, y guardamos los índices exactos del split y de los 15 folds. Eso permite reproducir cada partición, y permite que Pareja 2 use **exactamente los mismos folds** sin regenerarlos."
+> "El split desarrollo/prueba usa la semilla 42. Para la validación usamos semillas 42, 43 y 44, una distinta por repetición, y guardamos los índices exactos de los 15 folds. Así se reproduce cada partición y todas las configuraciones comparan usando **exactamente los mismos folds**."
 
 **Lo que NO se dice:** "usamos StandardScaler" (no es así), "dividimos entre el máximo observado" (es entre 16, constante conocida).
 
@@ -228,12 +228,12 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 - **Diagrama 5×3:** 3 filas (repeticiones) × 5 columnas (folds), con un check en cada celda que diga "validación".
 - **Texto corto:**
   - 15 evaluaciones por configuración.
-  - Misma semilla `random_state = 42` para base y propuesta.
+  - Semillas CV `42`, `43` y `44`, una por repetición; base y propuesta reutilizan exactamente los mismos folds.
   - Mismos folds para todas las configuraciones → comparación justa.
   - **Anti-leakage:** PCA y KNN se ajustan dentro de cada fold.
 
 **QUÉ DECIR (1:30 min, P2b):**
-> "El protocolo es `RepeatedStratifiedKFold` con 5 folds y 3 repeticiones. Cada repetición usa una partición distinta en 5 folds, y en cada fold se entrena con 4 y se valida con el restante. Al final, cada observación de desarrollo se valida exactamente una vez por repetición, y tenemos 15 resultados por configuración."
+> "El protocolo consiste en tres validaciones `StratifiedKFold` de 5 folds, con semillas 42, 43 y 44, una por repetición. En cada fold se entrena con 4 y se valida con el restante. Al final, cada observación de desarrollo se valida exactamente una vez por repetición, y tenemos 15 resultados por configuración."
 >
 > "Un punto clave: las 15 mediciones **no son 15 experimentos independientes**. Los folds comparten datos. Lo que sí es cierto es que los 15 resultados nos dan una idea de la variabilidad del modelo frente a distintas particiones."
 >
@@ -280,9 +280,9 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 | Base k=3 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
 | Base k=5 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
 | Base k=7 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
-| **PCA 80 % k=3** | 0.9786 ± 0.0076 | 0.9894 | 13 | -0.0075 ± 0.0044 |
-| **PCA 90 % k=5** | 0.9837 ± 0.0052 | 0.9898 | 21 | -0.0003 ± 0.0040 |
-| **PCA 95 % k=3** | 0.9858 ± 0.0063 | 0.9929 | 28 | -0.0002 ± 0.0039 |
+| PCA 80 % k=3 | 0.9776 ± 0.0086 | 0.9897 | 13 | -0.0085 ± 0.0055 |
+| **PCA 90 % k=3 (seleccionada)** | 0.9847 ± 0.0070 | 0.9926 | 21 | -0.0014 ± 0.0040 |
+| PCA 95 % k=3 | 0.9856 ± 0.0077 | 0.9930 | 28.07 ± 0.26 | -0.0005 ± 0.0037 |
 
 - **Fila de la configuración seleccionada resaltada** (fondo del color de acento).
 - **Nota al pie:** *"Las 15 mediciones comparten folds; no son experimentos independientes."*
@@ -332,15 +332,15 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 
 | Familia | Config seleccionada | F1 macro val (media ± DE) | D | Justificación |
 |---|---|---|---|---|
-| Base | KNN k=[X] | [X.XX] ± [0.XX] | 64 | Mayor F1 |
-| Propuesta | PCA 90 % + KNN k=5 | 0.9837 ± 0.0052 | 21 | Δ≤0.005 → menor D |
+| Base | KNN k=3 | 0.9861 ± 0.0064 | 64 | Menor DE dentro de Δ≤0.005 |
+| Propuesta | PCA 90 % + KNN k=3 | 0.9847 ± 0.0070 | 21 | Δ≤0.005 → menor D |
 
 - **Callout:** *"La media de validación se usó para seleccionar; puede ser optimista. La prueba aporta la comprobación final."*
 
 **QUÉ DECIR (1:00 min, P3a):**
-> "Aplicando la regla, la base seleccionada es k = [X], con un F1 macro medio de [X.XX] ± [0.XX]."
+> "Aplicando la regla, la base seleccionada es k = 3, con un F1 macro medio de 0.9861 ± 0.0064."
 >
-> "Para la propuesta, varias configuraciones quedaron dentro del margen de 0.005. Entre ellas, preferimos la de menor dimensión: PCA al 90 % con k = 5, que retuvo en promedio 21 componentes. Su F1 macro medio es 0.9837 ± 0.0052, una diferencia pareada de -0.0003 ± 0.0040 frente a la base."
+> "Para la propuesta, varias configuraciones quedaron dentro del margen de 0.005. Entre las de menor dimensión media, PCA al 90 % con k = 3 tuvo la menor DE de F1; retuvo en promedio 21 componentes. Su F1 macro medio es 0.9847 ± 0.0070, una diferencia pareada de -0.0014 ± 0.0040 frente a la base de k = 3."
 >
 > "Un recordatorio importante: esta media de validación se usó **para elegir** la configuración. Eso la vuelve optimista. La prueba reservada, que evaluamos a continuación, es la comprobación final e independiente."
 
@@ -483,7 +483,7 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 **EN LA DIAPOSITIVA**
 - Alpaydin & Kaynak (1998). *Optical Recognition of Handwritten Digits*. UCI ML Repository.
 - Pedregosa et al. (2011). *Scikit-learn: Machine Learning in Python*. JMLR.
-- Documentación de scikit-learn: `load_digits`, `PCA`, `KNeighborsClassifier`, `RepeatedStratifiedKFold`.
+- Documentación de scikit-learn: `load_digits`, `PCA`, `KNeighborsClassifier`, `StratifiedKFold`.
 - Guía del curso: *Proyectos de aprendizaje no supervisado 2026S2*.
 
 **QUÉ DECIR (15 s, P1a):**
@@ -510,8 +510,8 @@ Prepárenlas en el mismo archivo, **después de la slide 20**:
 Antes del ensayo final, todos deben saber de memoria:
 
 1. **Pregunta de investigación:** *"¿Podemos comprimir los 64 píxeles de Digits sin perder la capacidad de distinguir un dígito de otro?"*
-2. **Mejor base:** k = [X], F1 macro validación = [X.XX] ± [X.XX].
-3. **Mejor propuesta:** PCA 90 % + k = 5, D_pca = 21, F1 macro validación = 0.9837 ± 0.0052.
+2. **Mejor base:** k = 3, F1 macro validación = 0.9861 ± 0.0064.
+3. **Mejor propuesta:** PCA 90 % + k = 3, D_pca = 21, F1 macro validación = 0.9847 ± 0.0070.
 4. **Test:** base F1 = [X.XX], propuesta F1 = [X.XX], diferencia = [X.XX].
 5. **Tiempo:** base [X] ms, propuesta [Y] ms, reducción [Z] %.
 6. **Regla de selección:** mayor F1 → si Δ≤0.005 → menor D → menor DE → menor k.
@@ -547,3 +547,26 @@ Si cualquiera de los 6 puede responder esos 7 puntos, están blindados para la d
 - [ ] Los 7 números clave están memorizados por todos.
 - [ ] El ensayo cronometrado da entre 18 y 20 minutos.
 - [ ] Se hizo un ensayo con preguntas al azar (defensa cruzada).
+
+
+------
+El uso de **`RANDOM_SEED = 42`** en Machine Learning y ciencia de datos es una convención cultural dentro de la comunidad de programadores, no una decisión matemática ni técnica. Matemáticamente, el 42 funciona exactamente igual que el 0, el 1, el 1234 o el 999.
+
+El origen y la adopción de esta costumbre tienen tres momentos clave:
+
+### 1. El origen original: Douglas Adams (1979)
+
+El número 42 proviene de la famosa novela de ciencia ficción humorística ***Guía del autoestopista galáctico*** (*The Hitchhiker's Guide to the Galaxy*), escrita por **Douglas Adams** en 1979.
+
+En la historia, una raza de seres hiperinteligentes construye una supercomputadora llamada *Pensamiento Profundo* (*Deep Thought*) para calcular **"la respuesta al sentido de la vida, el universo y todo lo demás"**. Tras 7,5 millones de años de procesamiento, la máquina entrega el resultado: **42**. El chiste de la novela es que nadie sabía realmente cuál era la pregunta exacta. Como los primeros pioneros de la informática y el software eran grandes fanáticos de la ciencia ficción, el 42 se convirtió en el número "comodín" por excelencia para ejemplos, pruebas y constantes arbitrarias en programación.
+
+### 2. ¿Quién lo popularizó primero en Machine Learning?
+
+No hubo una única persona que "inventara" poner `seed=42`, pero quien lo convirtió en el estándar de facto de la industria fue la librería **Scikit-learn** a principios de la década de 2010.
+
+* **La documentación oficial de Scikit-learn:** Sus creadores y colaboradores principales (como **Gael Varoquaux**, **Andreas Müller** y **Fabian Pedregosa**) comenzaron a usar `random_state=42` de manera sistemática en casi todos los tutoriales, ejemplos de código y guías oficiales de la librería (por ejemplo, en funciones como `train_test_split(..., random_state=42)`).
+* **El efecto cascada:** Dado que Scikit-learn fue la puerta de entrada al Machine Learning en Python para millones de personas, los estudiantes, investigadores y creadores de cursos en Kaggle, Coursera y libros de texto copiaron la convención en sus propios códigos. Con el tiempo, el 42 pasó también a los tutoriales de PyTorch, TensorFlow y Hugging Face.
+
+### 3. ¿Importa qué número elijas?
+
+En la práctica, **no**. Cualquier número entero sirve siempre y cuando sea constante para garantizar la reproducibilidad de los experimentos. De hecho, en investigación seria se recomienda probar el modelo con **múltiples semillas** distintas (por ejemplo, `42`, `123`, `2024`, `7`) y promediar los resultados, para asegurarse de que el buen rendimiento de un modelo no se deba simplemente a una división afortunada de los datos (*lucky split*).
