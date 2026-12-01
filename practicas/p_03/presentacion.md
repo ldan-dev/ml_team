@@ -6,32 +6,48 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 
 ---
 
-## 1. Vista general: 20 diapositivas, 6 presentadores, ~20 min
+> **Entrega individual obligatoria:** aunque la presentación se prepare en equipo, **cada estudiante debe subir su propia evidencia** en el apartado indicado por el profesor. No asuman que subir un único archivo grupal cubre a todos. Incluyan la autoría completa y confirmen individualmente que cada integrante realizó su entrega.
 
-| # | Sección PDF | Presenta | Tiempo | Qué va en pantalla |
-|---|---|---|---|---|
-| 1 | Título y autoría | P1a | 15 s | Título + nombres + variante |
-| 2 | Introducción | P1a | 2:00 | Gancho + pregunta de investigación |
-| 3 | Objetivos y fundamento | P1a | 1:30 | Objetivo + ejemplo visual |
-| 4 | Datos | P1b | 1:30 | Tabla resumen + imágenes |
-| 5 | Preparación | P1b | 1:30 | Diagrama de split 80/20 |
-| 6 | Metodología — Base | P2a | 1:30 | Diagrama KNN conceptual |
-| 7 | Metodología — Propuesta | P2a | 1:30 | Pipeline PCA+KNN |
-| 8 | Metodología — Flujo | P2a | 1:00 | `flujo_validacion.png` |
-| 9 | Diseño experimental (1) | P2b | 1:30 | 5×3 CV + anti-leakage |
-| 10 | Diseño experimental (2) | P2b | 1:30 | Regla de selección Δ≤0.005 |
-| 11 | Resultados — Tabla | P3a | 2:00 | Tabla resumen (6-8 filas) |
-| 12 | Resultados — Gráficos | P3a | 1:30 | `knn_base_metricas_cv.png` + propuesta |
-| 13 | Selección | P3a | 1:00 | Base vs propuesta elegidas |
-| 14 | Evaluación en test | P3b | 1:30 | Tabla test (sin DE) |
-| 15 | Matrices de confusión | P3b | 1:00 | 2 heatmaps lado a lado |
-| 16 | Tiempos | P3b | 1:00 | `knn_base_tiempos_cv.png` + propuesta |
-| 17 | Discusión | P1a | 1:30 | 3 bloques: qué, cómo, qué significa |
-| 18 | Limitaciones + advertencia | P1a | 1:00 | Advertencia textual completa |
-| 19 | Conclusiones | P1a | 1:00 | Respuesta directa + 1 futuro |
-| 20 | Referencias | P1a | 15 s | Fuentes |
+## 1. Vista general: 20 diapositivas, 6 presentadores
 
-**Total:** ~21 min. Si el límite es 20, recorten 30 s de las slides 8 y 20.
+La secuencia sigue las diez secciones requeridas por el PDF. La columna final indica qué criterio de la rúbrica respalda cada bloque.
+
+| # | Sección PDF | Presenta | Tiempo sugerido | Qué va en pantalla | Rúbrica |
+|---|---|---|---|---|---|
+| 1 | Título y autoría | P1a | 15 s | Título + nombres de las 6 personas + proyecto/variante | Comunicación |
+| 2 | Introducción y problema | P1a | 2:00 | Relevancia, limitación de KNN base y pregunta | Problema y datos |
+| 3 | Objetivos y fundamento | P1a | 1:30 | Objetivo + ejemplo aplicado de PCA en un dígito | Problema; propuesta |
+| 4 | Datos | P1b | 1:30 | Tabla descriptiva + imágenes + fuente | Problema y datos |
+| 5 | Datos y preparación | P1b | 1:30 | `X/16`, conteos de clase y split 80/20 | Problema; diseño |
+| 6 | Metodología — Base | P2a | 1:30 | KNN, distancia y voto con esquema | Propuesta |
+| 7 | Metodología — Propuesta | P2a | 1:30 | PCA+KNN, ejemplo y condiciones de fallo | Propuesta |
+| 8 | Metodología — Flujo | P2a | 1:00 | Pipeline y `flujo_validacion.png` | Propuesta; diseño |
+| 9 | Diseño experimental (1) | P2b | 1:30 | 5×3 CV, semillas 42/43/44, folds compartidos | Diseño |
+| 10 | Diseño experimental (2) | P2b | 1:30 | Métricas, anti-leakage y regla Δ≤0.005 | Diseño |
+| 11 | Resultados — Tabla | P3a | 2:00 | Tabla comparativa con medias ± DE y diferencias pareadas | Resultados |
+| 12 | Resultados — Gráficos | P3a | 1:30 | KNN base y PCA+KNN; barras = ±1 DE | Resultados |
+| 13 | Selección | P3a | 1:00 | Base vs propuesta y justificación por regla | Resultados |
+| 14 | Evaluación en test | P3b | 1:30 | Métricas puntuales, sin DE; evaluación única | Resultados |
+| 15 | Matrices de confusión | P3b | 1:00 | Heatmaps en test con escala común | Resultados |
+| 16 | Tiempos | P3b | 1:00 | Comparación bajo mismo protocolo de medición | Resultados |
+| 17 | Discusión | P1a | 1:30 | Evidencia, causas posibles y compromiso F1/tiempo/dimensión | Resultados |
+| 18 | Limitaciones + advertencia | P1a | 1:00 | Límites del dataset/protocolo y texto obligatorio | Resultados; comunicación |
+| 19 | Conclusiones y trabajo futuro | P1a | 1:00 | Respuesta al objetivo, alcance y continuación | Resultados; comunicación |
+| 20 | Referencias | P1a | 15 s | Fuentes del dataset, algoritmos y curso | Comunicación |
+
+**Duración de referencia: 25 min 30 s de exposición**, sin contar preguntas. Confirmen el límite de tiempo asignado; si es menor, recorten primero el guion oral y mantengan en pantalla la evidencia que sustenta cada criterio. El PDF no fija una duración.
+
+### Cobertura de la rúbrica (35 puntos)
+
+| Criterio | Puntos | Diapositivas y evidencia que deben cubrirlo |
+|---|---:|---|
+| Comprensión del problema y los datos | 6 | 2–5: problema, objetivo, límite de KNN, fuente, atributos, clases y preparación |
+| Propuesta de solución y justificación | 9 | 3, 6–8: base vs PCA, papel no supervisado, ejemplo y cuándo puede fallar |
+| Diseño experimental y decisiones metodológicas | 7 | 5, 8–10: split, semillas/folds, métricas justificadas, comparación justa y prevención de fuga |
+| Resultados, análisis y conclusiones | 8 | 11–19: medias ± DE, selección, prueba, matrices, tiempos, limitaciones y respuesta al objetivo |
+| Comunicación y dominio durante la exposición | 5 | Todas: legibilidad, hilo lógico, fuentes, participación equilibrada y respuestas propias |
+
+**Responsabilidad individual:** asignen a cada estudiante diapositivas concretas para explicar, pero aseguren que todos puedan defender también el protocolo, la selección y la conclusión. Cada persona debe subir individualmente la evidencia solicitada por el profesor, incluso si el contenido del archivo es el mismo que el del equipo.
 
 ---
 
@@ -104,8 +120,9 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 | Instancias | 1,797 |
 | Características | 64 (8×8) |
 | Clases | 10 (0–9) |
+| Variable objetivo | Dígito (`y`, clases 0–9) |
 | Rango de píxeles | 0–16 |
-| Escritores originales | 43 (30 train / 13 test) |
+| Escritores en el conjunto de origen | 43 (referencia de la fuente; nuestro split no es por escritor) |
 | Creadores | Alpaydin & Kaynak, 1998 |
 
 - **Cuadrícula de imágenes** (`digits_ejemplos.png` generada por Pareja 1).
@@ -113,7 +130,7 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 - **Frase de origen (1 línea):** *"NIST (formularios de papel) → subconjunto de prueba → 32×32 reducido a 8×8 contando píxeles en bloques 4×4."*
 
 **QUÉ DECIR (1:30 min, P1b):**
-> "Digits no se inventó para scikit-learn. Viene de un dataset de 1998 de la Universidad de Boğaziçi, construido a partir de formularios de papel procesados con rutinas del NIST. Solo 43 personas escribieron los dígitos, y el conjunto de prueba son 13 personas **distintas** de las del entrenamiento. Eso es importante: el modelo se evalúa sobre escritores que nunca vio."
+> "Digits no se inventó para scikit-learn. La fuente describe imágenes manuscritas digitalizadas y reducidas a 8×8. Aunque el conjunto original se atribuye a 43 escritores, nuestra partición 80/20 es aleatoria y estratificada, no separa por escritor. Por eso no afirmamos que el test represente escritores no vistos."
 >
 > "Las imágenes originales eran de 32×32. Para llegar a 8×8, cada imagen se dividió en bloques de 4×4 y se contó cuántos píxeles estaban encendidos. Cada celda resultante es un entero entre 0 y 16. Es decir, **el dataset ya trae una reducción de dimensionalidad hecha a mano**: de 1,024 píxeles a 64 características."
 >
@@ -257,6 +274,7 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
      → menor k
   ```
 - **Nota al pie:** *"Regla fijada **antes** de ver test. La prueba no participa en la selección."*
+- **Métricas:** F1 macro como principal (igual peso para cada dígito); exactitud como complemento.
 
 **QUÉ DECIR (1:30 min, P2b):**
 > "La regla de selección se fijó antes de ver resultados de test. Primero, elegimos la configuración con mayor F1 macro medio en validación. Pero como las 15 evaluaciones tienen variabilidad, dos configuraciones pueden estar muy cerca. Para evitar elegir por diferencias que podrían ser ruido, aplicamos una tolerancia: si la diferencia es de 0.005 o menos, desempatamos."
@@ -276,10 +294,10 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 
 | Config | F1 macro val (media ± DE) | F1 macro train | D_pca | Δ vs base |
 |---|---|---|---|---|
-| Base k=1 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
-| Base k=3 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
-| Base k=5 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
-| Base k=7 | [X.XX] ± [0.XX] | [X.XX] | 64 | — |
+| Base k=1 | 0.9868 ± 0.0069 | 1.0000 | 64 | — |
+| **Base k=3 (seleccionada)** | 0.9861 ± 0.0064 | 0.9934 | 64 | — |
+| Base k=5 | 0.9847 ± 0.0092 | 0.9905 | 64 | — |
+| Base k=7 | 0.9819 ± 0.0106 | 0.9884 | 64 | — |
 | PCA 80 % k=3 | 0.9776 ± 0.0086 | 0.9897 | 13 | -0.0085 ± 0.0055 |
 | **PCA 90 % k=3 (seleccionada)** | 0.9847 ± 0.0070 | 0.9926 | 21 | -0.0014 ± 0.0040 |
 | PCA 95 % k=3 | 0.9856 ± 0.0077 | 0.9930 | 28.07 ± 0.26 | -0.0005 ± 0.0037 |
@@ -444,13 +462,13 @@ Basado en las 10 secciones obligatorias del PDF (página 9) y las restricciones 
 - **Advertencia textual completa (en grande, en una caja):**
   > *«Este análisis es meramente descriptivo y no cuenta con apoyo inferencial. Las medias y desviaciones estándar resumen las evaluaciones realizadas; no demuestran diferencias estadísticamente significativas, equivalencia ni superioridad general».*
 - **Tres limitaciones (bullets):**
-  - Solo 43 escritores en el dataset original: no representa toda la variabilidad humana.
+  - El split del experimento no está agrupado por escritor; no permite medir generalización a escritores completamente no vistos. El tamaño y la diversidad de la colección original también limitan su representatividad.
   - 8×8 píxeles: resolución baja comparada con aplicaciones reales.
-  - Una sola semilla (42): no exploramos la variabilidad entre semillas.
+  - Un solo split desarrollo/prueba (semilla 42): las semillas 42/43/44 varían los folds de CV, no la partición de prueba.
 - **Caveat de media optimista:** la media de validación se usó para elegir y puede ser optimista.
 
 **QUÉ DECIR (1:00 min, P1a):**
-> "Este trabajo tiene limitaciones. Primero, el dataset original tiene solo 43 escritores: no representa toda la variabilidad humana. Segundo, 8×8 píxeles es una resolución baja comparada con aplicaciones reales. Tercero, usamos una sola semilla (42): no exploramos cuánto varían los resultados entre semillas."
+> "Este trabajo tiene limitaciones. Primero, el split no está agrupado por escritor, así que no medimos generalización a escritores completamente nuevos. Segundo, 8×8 píxeles es una resolución baja comparada con aplicaciones reales. Tercero, usamos un único split desarrollo/prueba con semilla 42; las tres semillas de CV no miden variación entre distintos splits de prueba."
 >
 > "Y una advertencia obligatoria, que quiero leer textual: [leer la advertencia completa]."
 >
@@ -538,6 +556,7 @@ Si cualquiera de los 6 puede responder esos 7 puntos, están blindados para la d
 ## 6. Checklist pre-ensayo
 
 - [ ] Todos los placeholders `[X.XX]` están llenados con valores reales de los CSV.
+- [ ] Cada estudiante subió individualmente su evidencia en el apartado del curso y confirmó que la entrega quedó registrada.
 - [ ] Las 6 personas saben qué slides presentan y en qué orden.
 - [ ] Las transiciones entre bloques están ensayadas en voz alta.
 - [ ] La advertencia obligatoria está textual en la slide 18.
@@ -547,26 +566,3 @@ Si cualquiera de los 6 puede responder esos 7 puntos, están blindados para la d
 - [ ] Los 7 números clave están memorizados por todos.
 - [ ] El ensayo cronometrado da entre 18 y 20 minutos.
 - [ ] Se hizo un ensayo con preguntas al azar (defensa cruzada).
-
-
-------
-El uso de **`RANDOM_SEED = 42`** en Machine Learning y ciencia de datos es una convención cultural dentro de la comunidad de programadores, no una decisión matemática ni técnica. Matemáticamente, el 42 funciona exactamente igual que el 0, el 1, el 1234 o el 999.
-
-El origen y la adopción de esta costumbre tienen tres momentos clave:
-
-### 1. El origen original: Douglas Adams (1979)
-
-El número 42 proviene de la famosa novela de ciencia ficción humorística ***Guía del autoestopista galáctico*** (*The Hitchhiker's Guide to the Galaxy*), escrita por **Douglas Adams** en 1979.
-
-En la historia, una raza de seres hiperinteligentes construye una supercomputadora llamada *Pensamiento Profundo* (*Deep Thought*) para calcular **"la respuesta al sentido de la vida, el universo y todo lo demás"**. Tras 7,5 millones de años de procesamiento, la máquina entrega el resultado: **42**. El chiste de la novela es que nadie sabía realmente cuál era la pregunta exacta. Como los primeros pioneros de la informática y el software eran grandes fanáticos de la ciencia ficción, el 42 se convirtió en el número "comodín" por excelencia para ejemplos, pruebas y constantes arbitrarias en programación.
-
-### 2. ¿Quién lo popularizó primero en Machine Learning?
-
-No hubo una única persona que "inventara" poner `seed=42`, pero quien lo convirtió en el estándar de facto de la industria fue la librería **Scikit-learn** a principios de la década de 2010.
-
-* **La documentación oficial de Scikit-learn:** Sus creadores y colaboradores principales (como **Gael Varoquaux**, **Andreas Müller** y **Fabian Pedregosa**) comenzaron a usar `random_state=42` de manera sistemática en casi todos los tutoriales, ejemplos de código y guías oficiales de la librería (por ejemplo, en funciones como `train_test_split(..., random_state=42)`).
-* **El efecto cascada:** Dado que Scikit-learn fue la puerta de entrada al Machine Learning en Python para millones de personas, los estudiantes, investigadores y creadores de cursos en Kaggle, Coursera y libros de texto copiaron la convención en sus propios códigos. Con el tiempo, el 42 pasó también a los tutoriales de PyTorch, TensorFlow y Hugging Face.
-
-### 3. ¿Importa qué número elijas?
-
-En la práctica, **no**. Cualquier número entero sirve siempre y cuando sea constante para garantizar la reproducibilidad de los experimentos. De hecho, en investigación seria se recomienda probar el modelo con **múltiples semillas** distintas (por ejemplo, `42`, `123`, `2024`, `7`) y promediar los resultados, para asegurarse de que el buen rendimiento de un modelo no se deba simplemente a una división afortunada de los datos (*lucky split*).
