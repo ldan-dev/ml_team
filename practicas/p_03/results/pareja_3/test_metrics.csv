@@ -1,0 +1,3 @@
+modelo,k,dimension,f1_macro_test,exactitud_test,errores_test
+"Base (KNN, 64 car.)",3,64,0.985890641187982,0.9861111111111112,5
+Propuesta (PCA + KNN),3,21,0.9858180754715807,0.9861111111111112,5

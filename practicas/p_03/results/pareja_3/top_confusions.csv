@@ -1,0 +1,8 @@
+modelo,real,predicho,cuenta
+"Base (KNN, 64 car.)",8,1,3
+"Base (KNN, 64 car.)",9,4,1
+"Base (KNN, 64 car.)",9,8,1
+Propuesta (PCA + KNN),8,1,2
+Propuesta (PCA + KNN),8,7,1
+Propuesta (PCA + KNN),9,4,1
+Propuesta (PCA + KNN),9,8,1
