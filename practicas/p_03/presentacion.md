@@ -292,7 +292,7 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 **EN LA DIAPOSITIVA**
 - **Tabla resumida con 6-8 filas** (el resto va en backup):
 
-| Config | F1 macro val (media ± DE) | F1 macro train | D_pca | Δ vs base |
+| Configuración | F1 macro val (media ± DE) | F1 macro train | D | Δ F1 vs base (media ± DE) |
 |---|---|---|---|---|
 | Base k=1 | 0.9868 ± 0.0069 | 1.0000 | 64 | — |
 | **Base k=3 (seleccionada)** | 0.9861 ± 0.0064 | 0.9934 | 64 | — |
@@ -308,17 +308,15 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 **QUÉ DECIR (2:00 min, P3a):**
 > "Esta tabla resume las configuraciones principales. La columna de F1 macro en validación es nuestra métrica principal. La columna Δ vs base muestra la diferencia pareada fold a fold, no la diferencia de medias."
 >
-> "Lo primero que notamos: **[decir el valor real de la base]**. La base es muy fuerte. Eso fija una expectativa realista: no esperamos que PCA mejore dramáticamente, sino que conserve."
+> "Lo primero que notamos: la base seleccionada, KNN con k=3, tiene F1 macro de validación 0.9861 ± 0.0064. Es un desempeño alto en este conjunto; por eso la pregunta práctica es si PCA puede reducir dimensión y tiempo manteniendo resultados cercanos."
 >
-> "Las configuraciones con PCA muestran [describir el patrón real: si el F1 cae, si se mantiene, si sube]. La columna D muestra cuántos componentes retuvo PCA en promedio. Con el 80 % de varianza, D fue de [X]; con el 95 %, de [Y]."
+> "El F1 de PCA al 80 % cae más: para k=3 es 0.9776 ± 0.0086 y usa 13 componentes. Al 90 % con k=3 queda en 0.9847 ± 0.0070 y usa 21; al 95 % queda en 0.9856 ± 0.0077 y usa en promedio 28.07. En general, conservar más varianza acerca el resultado al de la base, a costa de retener más componentes."
 >
-> "Lo interesante es la columna Δ: muestra si PCA mejora o empeora fold a fold. Una Δ media de [+0.00X] con una DE de [0.0Y] significa [interpretación honesta: que la diferencia es pequeña frente a la variabilidad, o que es consistentemente positiva/negativa]."
+> "Para la propuesta seleccionada, la diferencia pareada contra la base k=3 es -0.0014 ± 0.0040. La media es ligeramente negativa y la dispersión entre folds es mayor que esa diferencia; es un resumen descriptivo, no una prueba de equivalencia."
 >
 > "En las diapositivas de respaldo está la tabla completa con las 16 configuraciones y las métricas de entrenamiento, exactitud y tiempos. Aquí seleccionamos lo que sostiene la comparación."
 
 **Lo que NO se dice:** "PCA es significativamente mejor" (prohibido), "la diferencia es estadísticamente..." (prohibido).
-
-**Cómo llenar los placeholders:** Pareja 3 toma los valores de `base_summary.csv` (Pareja 1) y del equivalente de Pareja 2. Los valores reales los tienen en los CSV.
 
 ---
 
@@ -333,9 +331,9 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 **QUÉ DECIR (1:30 min, P3a):**
 > "Este es el panorama visual de la base. Cada punto es la media de 15 folds, y las barras son ±1 desviación estándar entre folds. **No son intervalos de confianza**: son una medida de dispersión descriptiva."
 >
-> "Vemos que [describir el patrón: con k=1 el F1 es más bajo por sobreajuste, k=3 o k=5 dan el mejor compromiso, k=7 empieza a suavizar demasiado]. La estrella naranja marca la configuración base seleccionada."
+> "En la base, k=1 tiene la media de F1 más alta, 0.9868, pero k=3 queda muy cerca con 0.9861 y menor desviación estándar, 0.0064 frente a 0.0069. Por la regla fijada dentro del margen práctico, se selecciona k=3. El F1 disminuye al aumentar k hasta 7, donde la media es 0.9819."
 >
-> "En el gráfico de la propuesta, el eje horizontal es la varianza conservada. Con más varianza conservada, D_pca crece, y vemos si el F1 macro se mantiene o cambia. El patrón que observamos es [describir]."
+> "En PCA, retener más varianza también aumenta la dimensión: aproximadamente 13, 21 y 28 componentes para los umbrales 80 %, 90 % y 95 %. El F1 de validación suele ser mayor con 90 % y 95 % que con 80 %, aunque el resultado también depende de k."
 >
 > "Lo importante es que esta gráfica es la que nos permite ver si hay un umbral a partir del cual comprimir más empieza a costar rendimiento."
 
@@ -369,21 +367,21 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 **EN LA DIAPOSITIVA**
 - **Tabla 2×4:**
 
-| Modelo | F1 macro test | Exactitud test | D | Tiempo predicción (ms) |
+| Modelo | F1 macro test | Exactitud test | D | Tiempo predicción (mediana, ms) |
 |---|---|---|---|---|
-| Base (k=[X]) | [X.XX] | [X.XX] | 64 | [X.X] |
-| Propuesta (PCA [q]%, k=[X]) | [X.XX] | [X.XX] | [D] | [X.X] |
+| Base (k=3) | 0.9859 | 0.9861 | 64 | 2.205 |
+| Propuesta (PCA 90 %, k=3) | 0.9858 | 0.9861 | 21 | 1.391 |
 
 - **Nota al pie (obligatoria):** *"Evaluación única. No se reporta DE."*
 
 **QUÉ DECIR (1:30 min, P3b):**
 > "Evaluamos las dos configuraciones seleccionadas sobre el 20 % de prueba reservado. Esta evaluación se hizo **una sola vez**, después de todas las decisiones. Por eso no reportamos desviación estándar: es un solo número."
 >
-> "El F1 macro en test fue de [X.XX] para la base y [X.XX] para la propuesta. La diferencia es de [X.XX]."
+> "El F1 macro en test fue de 0.9859 para la base y 0.9858 para la propuesta: la diferencia propuesta menos base es -0.0001. Ambos modelos acertaron 355 de las 360 imágenes, con exactitud 0.9861."
 >
-> "Lo notable es que el F1 en test es [describir: cercano o no al de validación]. Si es cercano, la validación fue una buena estimación. Si baja, hay algo de sobreajuste a los folds."
+> "Los F1 de test son cercanos a las medias de validación correspondientes: 0.9859 frente a 0.9861 para la base, y 0.9858 frente a 0.9847 para PCA. Esta comparación es descriptiva; no demuestra que la validación estime siempre el resultado futuro."
 >
-> "Y lo más importante para esta variante: **con [D] componentes en lugar de 64, el F1 macro es [X.XX]**. La compresión funciona o no funciona, y este es el número que lo dice."
+> "La propuesta usa 21 componentes en lugar de 64. En este test obtuvo F1 macro 0.9858 y la misma exactitud que la base. Es evidencia de un resultado cercano en esta partición, no una afirmación de equivalencia general."
 
 **Lo que NO se dice:** "concluimos que PCA es mejor" (si los números no lo dicen), "la diferencia es significativa" (prohibido), agregar DE (prohibido en test).
 
@@ -395,16 +393,16 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 - **Dos heatmaps lado a lado:**
   - Izquierda: base en test.
   - Derecha: propuesta en test.
-- **Misma escala de color** (normalizada).
-- **Anotación:** recuadro en las celdas que más difieren entre ambos (ej. 3↔8, 4↔9).
+- **Misma escala de color** para ambas matrices; los valores son conteos absolutos, no están normalizados.
+- **Anotación:** recuadros en las celdas fuera de la diagonal que difieren; en esta ejecución cambian los conteos de 8→1 y 8→7.
 - **Frase de lectura:** *"¿Dónde se gana o se pierde al comprimir?"*
 
 **QUÉ DECIR (1:00 min, P3b):**
 > "Las matrices de confusión muestran **qué dígitos se confunden con cuáles**. La diagonal son los aciertos; fuera de la diagonal son los errores."
 >
-> "En la base, los pares más conflictivos son [decir los reales, típicamente 3↔8, 4↔9, 5↔9]. Estos son los dígitos que morfológicamente se parecen y que KNN confunde cuando los píxeles no alcanzan para distinguirlos."
+> "En la base, el error más frecuente fue confundir el 8 real con el 1 (3 casos); también hubo un 9 clasificado como 4 y otro como 8."
 >
-> "En la propuesta, el patrón es [describir: igual, más concentrado en ciertos pares, etc.]. Lo interesante es si PCA **empeora** específicamente algunos pares, o si el patrón es el mismo. Si PCA descarta componentes que distinguían el 3 del 8, esperaríamos ver más errores en esa celda. Si el patrón es similar, PCA no perdió esa información."
+> "Con PCA, hubo dos casos de 8 clasificados como 1 y uno como 7; los dos errores de la clase 9 se mantuvieron: uno como 4 y otro como 8. En total ambos modelos cometieron cinco errores, pero cambió la distribución de algunos errores de la clase 8."
 >
 > "Este es el análisis que responde la pregunta de la diapositiva 3: ¿los detalles descartados eran ruido o ayudaban?"
 
@@ -420,18 +418,18 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 
 | Modelo | D | Tiempo predicción (mediana, ms) |
 |---|---|---|
-| Base | 64 | [X.X] |
-| Propuesta | [D] | [X.X] |
-| **Reducción** | — | **[X] %** |
+| Base | 64 | 2.205 |
+| Propuesta | 21 | 1.391 |
+| **Reducción observada** | — | **36.9 %** |
 
-- **Nota:** *"Mediana de 5 mediciones por fold, tras 1 calentamiento; resumen de 15 folds."*
+- **Nota:** *"Test: 1 calentamiento descartado y mediana de 5 mediciones; lote de 360 imágenes. Ejecución en Linux con Python 3.13.15; el tiempo depende del equipo."*
 
 **QUÉ DECIR (1:00 min, P3b):**
-> "Finalmente, los tiempos. Medimos el tiempo de predicción con un protocolo estricto: una llamada de calentamiento descartada, cinco mediciones cronometradas, y tomamos la **mediana** de esas cinco como tiempo del fold. Después resumimos los 15 tiempos con media ± DE."
+> "Para validación, cada fold tuvo una llamada de calentamiento descartada y cinco mediciones; su mediana es el tiempo de ese fold y resumimos las 15 medianas con media ± DE. En el test final, también descartamos un calentamiento y reportamos la mediana de cinco mediciones, sin DE porque es una sola evaluación."
 >
-> "La base tarda [X] ms por predicción. La propuesta tarda [Y] ms. La reducción es de [Z] %. Esto era esperable: KNN compara contra todos los ejemplos de entrenamiento, y su costo es proporcional a D. Con [D] componentes en lugar de 64, el costo baja."
+> "En la medición de test de este equipo, la mediana fue 2.205 ms para la base y 1.391 ms para la propuesta, aproximadamente 36.9 % menos. El lote contiene 360 imágenes y la propuesta incluye la proyección PCA. En validación, las medianas por fold promediaron 1.133 ms para la base y 1.101 ms para la propuesta; esa diferencia menor ilustra que el tiempo depende del lote, del equipo y de la ejecución."
 >
-> "El punto es que el tiempo tiene un costo fijo: el ajuste de PCA. Ese costo se paga **una vez** al entrenar, y se amortiza en cada predicción. Para aplicaciones con muchas predicciones, la compresión es claramente ventajosa."
+> "La medición de test no incluye el ajuste: ambos modelos ya estaban entrenados. En uso real, PCA también requiere costo de ajuste, por lo que estos cronometrajes describen inferencia y no el costo total de entrenamiento más predicción."
 
 **Lo que NO se dice:** "es X veces más rápido" sin aclarar que es a costa de rendimiento (si lo es).
 
@@ -441,16 +439,16 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 
 **EN LA DIAPOSITIVA**
 - **Tres bloques cortos:**
-  - **Qué encontramos:** F1 macro base [X.XX], propuesta [X.XX], diferencia [X.XX].
-  - **Qué significa:** [PCA conservó / no conservó] el rendimiento con [D] componentes. Tiempo reducido en [Z] %.
+  - **Qué encontramos:** F1 macro test 0.9859 (base) y 0.9858 (propuesta); diferencia -0.0001.
+  - **Qué significa:** la propuesta obtuvo resultados cercanos en esta prueba con 21 en vez de 64 características; la mediana de inferencia observada fue 36.9 % menor en el lote medido.
   - **Qué no podemos afirmar:** no hay prueba de significancia, ni equivalencia, ni superioridad general.
 
 **QUÉ DECIR (1:30 min, P1a):**
-> "Ahora la interpretación. Lo primero: ¿qué encontramos? La base rinde [X.XX] en test. La propuesta rinde [X.XX] con [D] componentes en lugar de 64. La diferencia es [X.XX]."
+> "En esta partición de prueba, la base obtuvo F1 0.9859 y la propuesta 0.9858 con 21 componentes; propuesta menos base es -0.0001. La exactitud fue 0.9861 para ambas."
 >
-> "¿Qué significa? Dos lecturas posibles. Si la diferencia es pequeña y el tiempo se reduce, entonces PCA logra el objetivo: comprimir sin perder capacidad de clasificación. Si la diferencia es grande, entonces los detalles descartados eran importantes, y el objetivo no se cumple."
+> "La propuesta reduce la representación de 64 a 21 dimensiones. Su F1 en test quedó muy cerca del de la base; el tiempo de inferencia medido también fue menor en este lote. Son observaciones de esta ejecución, no evidencia de equivalencia ni garantía de rendimiento en otros datos o equipos."
 >
-> "Un punto importante: la matriz de confusión nos dice **dónde** se gana o pierde, no solo cuánto. Si PCA conserva bien el 3 y el 8 pero falla con el 4 y el 9, la pérdida está localizada, no general."
+> "La matriz de confusión muestra que ambos modelos tuvieron cinco errores. La propuesta cambió cómo clasificó algunos ejemplos de la clase 8, mientras que los errores de la clase 9 fueron los mismos."
 >
 > "Y lo que **no** podemos afirmar: este análisis es descriptivo. No hay prueba de hipótesis, no hay p-valores, no afirmamos significancia, equivalencia ni superioridad general. Las medias y desviaciones estándar resumen las evaluaciones realizadas, y eso es todo."
 
@@ -470,7 +468,7 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 **QUÉ DECIR (1:00 min, P1a):**
 > "Este trabajo tiene limitaciones. Primero, el split no está agrupado por escritor, así que no medimos generalización a escritores completamente nuevos. Segundo, 8×8 píxeles es una resolución baja comparada con aplicaciones reales. Tercero, usamos un único split desarrollo/prueba con semilla 42; las tres semillas de CV no miden variación entre distintos splits de prueba."
 >
-> "Y una advertencia obligatoria, que quiero leer textual: [leer la advertencia completa]."
+> "Y una advertencia obligatoria, que leeré textual tal como aparece en la diapositiva."
 >
 > "Esto no es una formalidad: es el marco correcto para interpretar los números. Los resultados describen lo que pasó en estas 15 evaluaciones y esta prueba. No generalizan a toda la población de dígitos manuscritos, ni demuestran que PCA sea mejor o peor en general."
 
@@ -480,17 +478,17 @@ La secuencia sigue las diez secciones requeridas por el PDF. La columna final in
 
 **EN LA DIAPOSITIVA**
 - **Respuesta directa (1 frase grande):**
-  > *"PCA [conservó / no conservó] el F1 macro de KNN con [D] componentes, y redujo el tiempo de predicción en [Z] %."*
+  > *"En esta prueba, PCA + KNN obtuvo F1 macro 0.9858 con 21 componentes (frente a 64 en la base); su tiempo mediano medido fue 36.9 % menor para el lote de 360 imágenes."*
 - **Dos hallazgos:**
-  - [El patrón real: qué varianza conservada fue suficiente, qué k funcionó mejor].
-  - [El patrón de confusión: qué pares se mantienen conflictivos].
+  - Para k=3, retener 80 % de varianza redujo más la dimensión (13) pero también el F1 de validación; 90 % fue la configuración PCA seleccionada (21 componentes).
+  - Ambos modelos acertaron 355/360 imágenes; con PCA cambiaron algunas confusiones de la clase 8.
 - **1 continuación concreta:**
   - Explorar K-Means + pseudoetiquetas (Variante B) para comparar enfoques no supervisados.
 
 **QUÉ DECIR (1:00 min, P1a):**
-> "Respondiendo la pregunta inicial: PCA [conservó / no conservó] el F1 macro de KNN con [D] componentes en lugar de 64, y redujo el tiempo de predicción en [Z] %."
+> "En esta ejecución, PCA con 90 % de varianza y k=3 usó 21 componentes en lugar de 64. En el test reservado obtuvo F1 macro 0.9858 frente a 0.9859 de la base, y la mediana de inferencia fue 1.391 ms frente a 2.205 ms para el lote de 360 imágenes."
 >
-> "Dos hallazgos concretos: primero, [decir el patrón de varianza: el 90 % de varianza fue suficiente para conservar el rendimiento, o el 80 % ya mostraba degradación]. Segundo, los pares de dígitos conflictivos [3↔8, 4↔9] se mantienen o cambian con la compresión, lo que sugiere [interpretación]."
+> "En validación, PCA con 80 % y k=3 tuvo menor F1 que la base; la selección eligió PCA 90 % + k=3 dentro del margen establecido y por su menor dispersión entre las opciones de dimensión 21. En test, ambos modelos tuvieron cinco errores; la distribución de algunos errores de la clase 8 cambió."
 >
 > "Como continuación natural, la Variante B del proyecto explora K-Means para aprovechar ejemplos sin etiqueta. Comparar ambos enfoques no supervisados daría una visión más completa de cuándo conviene comprimir con PCA y cuándo conviene agrupar con K-Means."
 
@@ -530,8 +528,8 @@ Antes del ensayo final, todos deben saber de memoria:
 1. **Pregunta de investigación:** *"¿Podemos comprimir los 64 píxeles de Digits sin perder la capacidad de distinguir un dígito de otro?"*
 2. **Mejor base:** k = 3, F1 macro validación = 0.9861 ± 0.0064.
 3. **Mejor propuesta:** PCA 90 % + k = 3, D_pca = 21, F1 macro validación = 0.9847 ± 0.0070.
-4. **Test:** base F1 = [X.XX], propuesta F1 = [X.XX], diferencia = [X.XX].
-5. **Tiempo:** base [X] ms, propuesta [Y] ms, reducción [Z] %.
+4. **Test:** base F1 = 0.9859, propuesta F1 = 0.9858, diferencia propuesta − base = -0.0001; exactitud = 0.9861 en ambas.
+5. **Tiempo de test (360 imágenes):** base = 2.205 ms, propuesta = 1.391 ms; reducción observada = 36.9 %.
 6. **Regla de selección:** mayor F1 → si Δ≤0.005 → menor D → menor DE → menor k.
 7. **Advertencia:** *"Análisis descriptivo, sin apoyo inferencial."*
 
@@ -543,19 +541,19 @@ Si cualquiera de los 6 puede responder esos 7 puntos, están blindados para la d
 
 | ❌ No digan | ✅ Digan |
 |---|---|
-| "PCA mejora significativamente" | "PCA resultó en un F1 de [X.XX], frente a [Y.YY] de la base" |
-| "La diferencia es estadísticamente significativa" | "La diferencia pareada media fue [X.XX] ± [X.XX]" |
-| "Los modelos son equivalentes" | "Las medias de validación difieren en [X.XX]" |
+| "PCA mejora significativamente" | "En este test, PCA resultó en F1 0.9858 frente a 0.9859 de la base" |
+| "La diferencia es estadísticamente significativa" | "La diferencia pareada media de F1 en validación fue -0.0014 ± 0.0040" |
+| "Los modelos son equivalentes" | "En esta prueba, las métricas puntuales fueron cercanas; no evaluamos equivalencia" |
 | "Los resultados demuestran que..." | "Los resultados describen que, en estas 15 evaluaciones..." |
-| "Con un intervalo de confianza del 95 %" | "Con una desviación estándar de [X.XX] entre folds" |
-| "PCA es mejor que KNN" (si el F1 no lo dice) | "PCA conservó el rendimiento con [D] componentes" |
+| "Con un intervalo de confianza del 95 %" | "Con una desviación estándar muestral de 0.0040 en las diferencias pareadas entre folds" |
+| "PCA es mejor que KNN" (si el F1 no lo dice) | "En esta ejecución, PCA + KNN obtuvo F1 0.9858 con 21 componentes, frente a 0.9859 con 64 de la base" |
 | "El p-valor fue..." | "No reportamos p-valores porque el análisis es descriptivo" |
 
 ---
 
 ## 6. Checklist pre-ensayo
 
-- [ ] Todos los placeholders `[X.XX]` están llenados con valores reales de los CSV.
+- [ ] Las cifras de la presentación coinciden con los CSV/JSON de la última ejecución; los tiempos se identifican como dependientes del equipo.
 - [ ] Cada estudiante subió individualmente su evidencia en el apartado del curso y confirmó que la entrega quedó registrada.
 - [ ] Las 6 personas saben qué slides presentan y en qué orden.
 - [ ] Las transiciones entre bloques están ensayadas en voz alta.
